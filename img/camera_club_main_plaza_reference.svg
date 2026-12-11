@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#d9e9ff"/><stop offset="1" stop-color="#fff0f8"/></linearGradient>
+ <linearGradient id="tile" x2="0" y2="1"><stop stop-color="#fff6ee"/><stop offset="1" stop-color="#f5dff0"/></linearGradient>
+ <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#fff4dc"/><stop offset="1" stop-color="#f4d9ca"/></linearGradient>
+ <pattern id="pavers" width="54" height="30" patternUnits="userSpaceOnUse"><path d="M27 0 54 15 27 30 0 15Z" fill="none" stroke="#d6bcd9" stroke-width="1.5" opacity=".64"/><path d="M0 15h54" stroke="#fff" stroke-width="2" opacity=".5"/></pattern>
+ <pattern id="brick" width="42" height="22" patternUnits="userSpaceOnUse"><path d="M0 0h42M0 11h42M21 0v11M0 11v11" fill="none" stroke="#bd8e9a" stroke-width="2" opacity=".55"/></pattern>
+ <clipPath id="island"><path d="m600 82 550 311v188L600 764 50 581V393Z"/></clipPath>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur stdDeviation="8"/></filter>
+</defs>
+<rect width="1200" height="800" fill="url(#sky)"/>
+<!-- floating campus island and warm brick retaining walls -->
+<path d="m50 393 550-311 550 311v188L600 764 50 581Z" fill="#b67c85" stroke="#fff5eb" stroke-width="14"/>
+<path d="m50 393 550-311 550 311v188L600 764 50 581Z" fill="url(#brick)" opacity=".65"/>
+<path d="m50 393 550-311 550 311v188L600 764 50 581Z" fill="#91cd9b" stroke="#fff8ee" stroke-width="13"/>
+<g clip-path="url(#island)">
+ <path d="m78 400 522-295 522 295-522 296Z" fill="url(#tile)"/>
+ <path d="m78 400 522-295 522 295-522 296Z" fill="url(#pavers)"/>
+ <!-- broad tiled plaza paths -->
+ <path d="m140 425 460-260 460 260-460 260Z" fill="#f8e6e9" opacity=".58"/>
+ <path d="m140 425 460-260 460 260-460 260Z" fill="url(#pavers)" opacity=".9"/>
+ <path d="m210 424 390-220 390 220-390 220Z" fill="none" stroke="#c9b5df" stroke-width="5" stroke-dasharray="2 4"/>
+ <!-- game shop, at the camera street corner -->
+ <g stroke="#8677b4" stroke-width="4" stroke-linejoin="round">
+  <path d="m292 218 151-86 159 89-152 88Z" fill="#d6d5ff"/>
+  <path d="m292 218 158 91v139l-158-91Z" fill="#b5c5f4"/>
+  <path d="m450 309 152-88v139l-152 88Z" fill="#929fe0"/>
+  <path d="m276 216 167-110 176 98-169 108Z" fill="#817bd0"/>
+  <path d="m276 216 174 101 169-108-176-99Z" fill="#a9a2ef"/>
+  <path d="m306 235 138-82 148 83-140 81Z" fill="#6665b9"/>
+  <path d="m318 238 126-75 134 75-126 74Z" fill="#8780d3"/>
+  <path d="m320 306 43 25v76l-43-25Z" fill="#fff1db"/>
+  <path d="m379 316 45 26v77l-45-26Z" fill="#efb7aa"/>
+  <path d="m482 309 89-51v73l-89 51Z" fill="#d6edfb" stroke="#fff"/>
+  <path d="m489 312 76-44v57l-76 44Z" fill="#a6d3f0" stroke="none"/>
+  <path d="m350 201 36-21 35 20-36 22Z" fill="#ffe7a4" stroke="#fff7e6"/>
+  <!-- game sign and awning -->
+  <path d="m374 231 123-71 98 56-123 72Z" fill="#8378d6" stroke="#fff4df" stroke-width="6"/>
+  <path d="m391 226 108-62 76 44-108 62Z" fill="#f7eaff"/>
+  <path d="m421 223 83-48 38 22-83 48Z" fill="#6968bb"/>
+  <path d="m427 225 77-44 25 15-77 45Z" fill="#f1bfd0"/>
+  <path d="m472 362 47 27v62l-47-27Z" fill="#755d91" stroke="#f8ecdf"/>
+  <path d="m340 350 31-18 29 17-31 18Z" fill="#ffc9dd"/>
+  <path d="m365 350 4 49m16-39 3 48" stroke="#7b71bd" stroke-width="4"/>
+  <text x="478" y="247" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="25" font-weight="900" fill="#fff7e5" stroke="#7168b4" stroke-width="1">GAME</text>
+ </g>
+ <!-- corner camera kiosk with striped canopy -->
+ <g stroke="#a2779a" stroke-width="3.5" stroke-linejoin="round">
+  <path d="m82 433 99-56 119 67-99 56Z" fill="#f4b8d6"/>
+  <path d="m82 433 119 67v75l-119-67Z" fill="#f7d5df"/>
+  <path d="m201 500 99-56v76l-99 55Z" fill="#e7a8cd"/>
+  <path d="m70 430 110-69 131 74-111 69Z" fill="#fff0ed"/>
+  <path d="m70 430 130 74 111-69-131-74Z" fill="#f29fc5"/>
+  <path d="m95 428 24-15 26 15-25 15Z" fill="#fff5ed"/><path d="m145 457 24-15 26 15-25 15Z" fill="#fff5ed"/><path d="m197 485 24-15 25 15-24 15Z" fill="#fff5ed"/>
+  <path d="m125 466 57-33v34l-57 33Z" fill="#fff5df"/>
+  <path d="m230 491 49-28v34l-49 28Z" fill="#b2d8f3"/>
+  <path d="m116 476 41 23v47l-41-23Z" fill="#a47ba0" stroke="#fff2df"/>
+  <path d="m218 483 42-24 31 18-42 24Z" fill="#f7e4b7"/>
+ </g>
+ <!-- cafe terrace with pink awning, tables and windows -->
+ <g stroke="#9b78a9" stroke-width="4" stroke-linejoin="round">
+  <path d="m688 180 150-86 173 98-151 87Z" fill="#ffe4c9"/>
+  <path d="m688 180 172 99v127l-172-99Z" fill="#fff1d7"/>
+  <path d="m860 279 151-87v127l-151 87Z" fill="#edc9b9"/>
+  <path d="m675 177 161-110 190 108-162 111Z" fill="#d69bb3"/>
+  <path d="m675 177 189 108 162-111-190-107Z" fill="#f0b8c9"/>
+  <path d="m708 198 40-23 41 24-41 23Z" fill="#f8d7df"/><path d="m786 243 40-23 41 24-41 23Z" fill="#f8d7df"/><path d="m865 287 40-23 41 24-41 23Z" fill="#f8d7df"/>
+  <path d="m733 222 72-42v67l-72 42Z" fill="#a9d7ed" stroke="#fff8ea"/>
+  <path d="m870 299 73-42v66l-73 42Z" fill="#a9d7ed" stroke="#fff8ea"/>
+  <!-- striped fabric awning -->
+  <path d="m686 218 178 103v56L686 274Z" fill="#f8bad2" stroke="#fff2eb"/>
+  <path d="m710 232 30 17v55l-30-17Zm60 35 30 17v55l-30-17Zm60 35 30 17v55l-30-17Z" fill="#fff2eb" stroke="none"/>
+  <path d="m684 275 183 105-13 20-170-98Z" fill="#f2d9c6" stroke="#fff6e5"/>
+  <path d="m812 367 46 26v61l-46-26Z" fill="#98738b" stroke="#fff0d7"/>
+  <path d="m823 369 23 13v53l-23-13Z" fill="#f6c6ce" stroke="none"/>
+  <!-- rounded terrace roof and hanging sign -->
+  <path d="m711 159 125-72 129 73-125 72Z" fill="#f6dfc9" stroke="#fff4dc"/>
+  <path d="m738 156 98-56 100 57-99 56Z" fill="#f8e8d5" stroke="#d09ab0"/>
+  <path d="m852 228 82 47v39l-82-47Z" fill="#f5c4d2" stroke="#fff2df"/>
+  <circle cx="784" cy="205" r="9" fill="#ffe99f" stroke="#fff"/><circle cx="970" cy="207" r="8" fill="#ffe99f" stroke="#fff"/>
+  <text x="866" y="218" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="27" font-weight="900" fill="#fff6e7" stroke="#d486a7" stroke-width="1">CAFE</text>
+ </g>
+ <!-- colorful shop windows, shelves and merchandise silhouettes -->
+ <g stroke="#fff8eb" stroke-width="3"><path d="m102 445 74 42v48l-74-42Z" fill="#a7d7ee"/><path d="m112 450 23 13v43l-23-13Z" fill="#ffd781"/><path d="m142 468 25 14v42l-25-14Z" fill="#efa5bd"/><path d="m719 224 45 26v48l-45-26Z" fill="#addcf0"/><path d="m779 259 49 28v47l-49-28Z" fill="#addcf0"/></g>
+ <!-- central stepped star fountain -->
+ <ellipse cx="600" cy="443" rx="142" ry="76" fill="#aa95c1" opacity=".28" filter="url(#shadow)"/>
+ <path d="m452 420 148-84 148 84-148 85Z" fill="#c7b5dc" stroke="#fff8e8" stroke-width="8"/>
+ <path d="m478 418 122-69 122 69-122 70Z" fill="#f3e5f1" stroke="#9f8ab9" stroke-width="5"/>
+ <path d="m505 415 95-54 95 54-95 55Z" fill="#91d7e8" stroke="#fff" stroke-width="7"/>
+ <path d="m525 412 75-43 75 43-75 44Z" fill="#b8ecf2"/>
+ <path d="m600 410 3-68" stroke="#fff" stroke-width="8" stroke-linecap="round"/><path d="M603 365q-34-34 0-55 34 21 0 55" fill="#dffbff" stroke="#fff" stroke-width="4"/>
+ <path d="m600 311 13-29 13 24 27 3-20 19 5 27-25-13-24 13 5-27-20-19Z" fill="#ffe38a" stroke="#fff8dd" stroke-width="4"/>
+ <circle cx="565" cy="411" r="6" fill="#fff"/><circle cx="641" cy="422" r="6" fill="#fff"/><circle cx="592" cy="438" r="5" fill="#e9fdff"/>
+ <!-- flower beds arranged in low isometric planters -->
+ <g stroke="#829b77" stroke-width="3"><path d="m228 407 97-54 105 60-97 55Z" fill="#88c68d"/><path d="m228 407 105 61v17l-105-60Z" fill="#77ae83"/><path d="m335 468 95-55v17l-95 55Z" fill="#699c7c"/><path d="m760 486 91-52 92 53-91 52Z" fill="#91c98e"/><path d="m760 486 92 53v16l-92-53Z" fill="#70ad7d"/></g>
+ <g fill="#f3a6c0" stroke="#fff0dd" stroke-width="2"><circle cx="256" cy="408" r="9"/><circle cx="284" cy="393" r="9"/><circle cx="315" cy="412" r="9"/><circle cx="350" cy="431" r="9"/><circle cx="386" cy="429" r="9"/><circle cx="787" cy="484" r="9"/><circle cx="819" cy="468" r="9"/><circle cx="851" cy="487" r="9"/><circle cx="884" cy="504" r="9"/></g>
+ <g fill="#ffe48e"><circle cx="256" cy="408" r="3"/><circle cx="284" cy="393" r="3"/><circle cx="315" cy="412" r="3"/><circle cx="350" cy="431" r="3"/><circle cx="386" cy="429" r="3"/><circle cx="787" cy="484" r="3"/><circle cx="819" cy="468" r="3"/><circle cx="851" cy="487" r="3"/><circle cx="884" cy="504" r="3"/></g>
+ <!-- tiny home and photo studio, each with a clear doorway -->
+ <g stroke="#8e789d" stroke-width="4" stroke-linejoin="round">
+  <path d="m562 539 83-47 83 47-83 48Z" fill="#dcc9e6"/><path d="m562 539 83 48v61l-83-48Z" fill="#fff0da"/><path d="m645 587 83-48v61l-83 48Z" fill="#e6d1d8"/><path d="m550 537 95-64 95 55-95 64Z" fill="#b291c7"/><path d="m550 537 95 55 95-64-95-55Z" fill="#c9aad6"/><path d="m579 549 30 17v24l-30-17Z" fill="#a7d8eb" stroke="#fff"/><path d="m663 583 27-15v45l-27 15Z" fill="#a77d65" stroke="#fff0db"/>
+  <path d="m737 475 76-43 76 43-76 44Z" fill="#e8d6c4"/><path d="m737 475 76 44v53l-76-44Z" fill="#fff1d8"/><path d="m813 519 76-44v53l-76 44Z" fill="#e0cbb5"/><path d="m728 473 84-58 87 49-85 58Z" fill="#9aa5d5"/><path d="m728 473 84 49 87-58-87-49Z" fill="#b6b8e6"/><path d="m754 489 28 16v23l-28-16Z" fill="#a6d9ed" stroke="#fff"/><path d="m834 528 25-15v43l-25 15Z" fill="#a77d65" stroke="#fff0db"/>
+  <path d="m751 466 75 43v20l-75-43Z" fill="#f6b3ce" stroke="#fff0e3"/><path d="m772 478 11 6v20l-11-6Zm24 14 11 6v20l-11-6Z" fill="#fff1e6" stroke="none"/>
+  <text x="644" y="516" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="11" font-weight="900" fill="#fff8e8">MY HOME</text><text x="812" y="459" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="10" font-weight="900" fill="#fff8e8">PHOTO</text>
+ </g>
+ <!-- garden arch, balloon and winding garden path -->
+ <path d="m940 521 95-54 95 54-95 55Z" fill="#e7cfa9" stroke="#9c84ac" stroke-width="6"/>
+ <path d="m963 516v58m145-58v58" stroke="#f8e1be" stroke-width="20"/><path d="M964 518q72-108 145 0" fill="none" stroke="#f9e5bc" stroke-width="22"/><path d="M971 518q65-90 131 0" fill="none" stroke="#bd9abb" stroke-width="4"/>
+ <path d="m1042 381 45-25 45 26-45 26Z" fill="#d8c8e8" stroke="#fff" stroke-width="4"/><path d="m1043 381 45 26v83l-45-26Z" fill="#b8a5d5"/><path d="m1132 382 42-24v84l-42 24Z" fill="#9a86c6"/>
+ <path d="m1058 364 32-104 38 102" fill="none" stroke="#8d77b0" stroke-width="5"/><ellipse cx="1090" cy="245" rx="48" ry="62" fill="#ffcee0" stroke="#fff5ea" stroke-width="5"/><path d="M1090 184v122m-40-78 80 38m-80 0 80-38" stroke="#fff2ee" stroke-width="4"/><path d="m1077 309 14 23 14-23" fill="#edbbd0" stroke="#fff" stroke-width="4"/>
+ <!-- trees with clear layered crowns -->
+ <g stroke="#759d72" stroke-width="4"><path d="m118 469 4-87h18l5 87Z" fill="#ac805e"/><circle cx="122" cy="371" r="42" fill="#77bd83"/><circle cx="155" cy="383" r="34" fill="#8ed08e"/><circle cx="97" cy="393" r="30" fill="#a0d999"/>
+ <path d="m1050 621 4-83h17l5 83Z" fill="#ac805e"/><circle cx="1058" cy="527" r="42" fill="#73b77d"/><circle cx="1092" cy="539" r="34" fill="#8ed18f"/><circle cx="1033" cy="548" r="30" fill="#9dd797"/>
+ <path d="m219 585 3-68h15l4 68Z" fill="#ac805e"/><circle cx="227" cy="506" r="34" fill="#69ae79"/><circle cx="254" cy="518" r="28" fill="#88c987"/><circle cx="205" cy="521" r="25" fill="#a1d995"/>
+ <path d="m893 618 4-73h17l4 73Z" fill="#ac805e"/><circle cx="900" cy="535" r="36" fill="#6fb77d"/><circle cx="929" cy="545" r="29" fill="#90d28e"/><circle cx="877" cy="552" r="26" fill="#a1d995"/></g>
+ <!-- lamp posts, benches, planters, cafe tables -->
+ <g stroke="#81729b" stroke-width="4" stroke-linecap="round"><path d="m253 390v-91l-13-12m13 12 16-11"/><path d="m254 287 18-9v23l-18-2Z" fill="#fff1b8"/><path d="m722 328v-99l-13-12m13 12 16-11"/><path d="m723 226 18-9v23l-18-2Z" fill="#fff0ba"/><path d="m935 446v-88l-12-12m12 12 15-10"/><path d="m936 355 17-8v22l-17-2Z" fill="#fff2c3"/></g>
+ <g stroke="#8e6d60" stroke-width="4" stroke-linejoin="round"><path d="m474 524 58 33 58-33-58-33Z" fill="#d8a37f"/><path d="m484 523 48 27 48-27" fill="none"/><path d="m492 541v22m80-22v22"/><path d="m718 392 46 26 46-26-46-26Z" fill="#d8a37f"/><path d="m724 392v20m80-20v20"/></g>
+ <g fill="#f4b6c7" stroke="#fff3e6" stroke-width="3"><path d="m650 331 47-27 48 27-48 28Z"/><path d="m870 411 42-24 42 24-42 24Z"/></g>
+ <!-- tiled steps and landscaped front edge -->
+ <path d="m455 679 145-82 145 82-145 82Z" fill="#d5c5df" stroke="#fff2e5" stroke-width="6"/>
+ <path d="m472 692 128-72 128 72-128 72Z" fill="#f7eadf" stroke="#b9a7c8" stroke-width="4"/>
+ <path d="m480 750 120 68 120-68v24l-120 69-120-68Zm-15-18 15 8v24l-15-8Z" fill="#eee3d9"/>
+ <path d="m130 586 45-25 46 26-45 26Z" fill="#d9c5a6"/><path d="m820 644 47-27 47 27-47 27Z" fill="#d9c5a6"/>
+</g>
+<!-- soft perimeter fence and water -->
+<path d="m0 730 1200 0v70H0Z" fill="#83cce6" opacity=".7"/>
+<g fill="#fff" opacity=".65"><path d="M20 744q28-11 56 0t56 0"/><path d="M930 775q28-11 56 0t56 0"/><path d="M1070 744q28-11 56 0t56 0"/></g>
+</svg>
