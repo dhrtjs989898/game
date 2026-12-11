@@ -246,14 +246,12 @@
     else if (!input || document.activeElement !== input) hud.classList.remove('keyboard-open');
   };
   input.addEventListener('focus', () => {
-    leftStack.append(currentPlayersPanel, document.querySelector('#chatPanel'));
     hud.classList.add('keyboard-open');
     updateViewport();
   });
   input.addEventListener('blur', () => setTimeout(() => {
     if (document.activeElement !== input) {
       hud.classList.remove('keyboard-open');
-      if (!spaceOpen && !portraitMobile()) hud.append(document.querySelector('#chatPanel'));
     }
     updateViewport();
   }, 120));
