@@ -28,7 +28,7 @@
     #mobileActions button{min-width:78px;min-height:48px;padding:7px 10px;border:1px solid #fff;border-radius:15px;background:#fffdf0ed;color:#30343b;font-size:12px;font-weight:900;box-shadow:0 5px 18px #30343b20;touch-action:none}
     #mobileActions button:disabled{opacity:.48}#mobileActions #runToggle[aria-pressed="true"]{background:#8985ed;color:#fff}
     .mobile-only-hotbar{display:none}
-    @media (max-width:650px) and (orientation:portrait) and (pointer:coarse){
+    @media (max-width:650px){
       html,body{width:100%;height:100%;min-height:100%;overflow:hidden;touch-action:pan-x pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
       #game,#hud,#spacePage{height:100vh;height:100dvh;min-height:0}#worldCanvas{touch-action:none}
       #hud{padding:var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left)}
@@ -87,12 +87,7 @@
   }
   document.head.append(style);
 
-  const poseHotbarButton = document.createElement('button');
-  poseHotbarButton.type = 'button';
-  poseHotbarButton.className = 'mobile-only-hotbar';
-  poseHotbarButton.textContent = '🕺 포즈';
-  poseHotbarButton.setAttribute('aria-label','아바타 포즈 설정');
-  document.querySelector('.hotbar').append(poseHotbarButton);
+  const poseHotbarButton = document.querySelector('.mobile-only-hotbar');
   poseHotbarButton.addEventListener('click',() => togglePanel('customizePanel'));
 
   const orientation = document.createElement('div');
@@ -180,9 +175,10 @@
     }
   }
   const originalResize = resize;
+  const compactScreen = () => matchMedia('(max-width:650px)').matches;
   resize = function() {
     originalResize();
-    if (portraitMobile()) {
+    if (compactScreen()) {
       if (!mobileZoomSet) { worldZoom = 2.35; cameraMode = 'follow'; cameraReady = false; mobileZoomSet = true; }
       FX.cam.z = Math.min(FX.cam.z || 2.35, 2.6);
       if (!spaceOpen) leftStack.append(currentPlayersPanel,document.querySelector('#chatPanel'));
@@ -192,13 +188,13 @@
   const originalBegin = begin;
   begin = function(...args) {
     const result = originalBegin.apply(this,args);
-    if (portraitMobile()) leftStack.append(currentPlayersPanel,document.querySelector('#chatPanel'));
+    if (compactScreen()) leftStack.append(currentPlayersPanel,document.querySelector('#chatPanel'));
     return result;
   };
   const originalLeaveSpace = _leaveSpace;
   _leaveSpace = function(...args) {
     const result = originalLeaveSpace.apply(this,args);
-    if (portraitMobile()) leftStack.append(currentPlayersPanel,document.querySelector('#chatPanel'));
+    if (compactScreen()) leftStack.append(currentPlayersPanel,document.querySelector('#chatPanel'));
     return result;
   };
 
