@@ -39,8 +39,9 @@
       .scene-exit{top:calc(60px + var(--safe-top));right:calc(12px + var(--safe-right));min-height:40px}
       #connectionStatus{top:calc(106px + var(--safe-top));left:auto;right:calc(12px + var(--safe-right));transform:none}
       #pwaInstallBanner{bottom:calc(148px + var(--safe-bottom))}
-      #leftStack{position:fixed;left:calc(8px + var(--safe-left));right:auto;top:calc(104px + var(--safe-top));bottom:calc(150px + var(--safe-bottom));width:min(190px,48vw);max-height:none;display:flex;flex-direction:column;gap:8px;overflow:hidden;pointer-events:none}
+      #leftStack{position:fixed;left:calc(8px + var(--safe-left));right:auto;top:calc(104px + var(--safe-top));bottom:calc(150px + var(--safe-bottom));width:min(190px,48vw);max-height:none;display:flex;flex-direction:column;gap:8px;overflow:hidden;pointer-events:none;z-index:30}
       #leftStack>#currentPlayersPanel,#leftStack>#chatPanel{width:100%;min-width:0;max-height:none;flex:0 0 auto;pointer-events:auto}
+      #chatPanel{position:relative;z-index:31;touch-action:pan-y;pointer-events:auto!important}#chatPanel .chat-form,#chatPanel .chat-form input,#chatPanel .chat-form button{position:relative;z-index:32;pointer-events:auto!important}#chatPanel .chat-form input{user-select:text;-webkit-user-select:text;touch-action:manipulation}
       #currentPlayersPanel{padding:7px 9px}#currentPlayersRows{gap:4px}.current-player-notice .current-player-name,.current-player-notice .arrival-text{font-size:9px}
       #chatPanel:not(.space-chat),#chatPanel.space-chat{position:relative;inset:auto;left:auto;right:auto;top:auto;bottom:auto;width:100%;max-height:min(28dvh,210px);padding:8px 34px 3px 9px;gap:4px;overflow:hidden}
       #chatPanel h3{font-size:9px;margin:0;padding-right:0}#chatPanel .chat-log,#chatPanel.space-chat .chat-log{height:auto;min-height:0;max-height:54px;flex:0 1 auto;gap:3px;padding:2px 0}
