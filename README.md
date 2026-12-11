@@ -14,6 +14,8 @@ py server.py
 
 공개 배포에는 HTTPS/WSS 프록시와 인증, 채팅 제한을 추가해야 합니다. 현재 서버는 개발용 릴레이입니다.
 
+공유 링크 미리보기는 `index.html`의 Open Graph 및 Twitter 카드 메타데이터를 사용하며, 대표 이미지는 배포된 `img/cloud_village_plaza.png` 메인 광장 지도입니다.
+
 ## 메인 광장 배경 좌표
 
 메인 광장은 `cloud_village_plaza.png`의 실제 장면을 기준으로 이동 영역을 설정합니다.
