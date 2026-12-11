@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'camera-club-v4';
+const CACHE_VERSION = 'camera-club-v5';
 const CACHE_PREFIX = 'camera-club-';
 const SHELL_CACHE = `${CACHE_VERSION}-shell`;
 const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;

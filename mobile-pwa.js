@@ -3,8 +3,6 @@
 
   const portraitMobile = () => matchMedia('(max-width: 650px) and (orientation: portrait) and (pointer: coarse)').matches;
   const hud = document.querySelector('#hud');
-  const canvas = document.querySelector('#worldCanvas');
-  let runMode = false;
   let frameHandle = 0;
   let frameLoopActive = false;
   let reconnectTimer = 0;
@@ -24,9 +22,6 @@
     #orientationOverlay{position:fixed;inset:0;z-index:50;display:none;place-items:center;padding:28px;background:#fffdf0;color:#30343b;text-align:center;font-weight:900;font-size:20px}
     #connectionStatus{position:fixed;z-index:5;left:50%;top:calc(72px + var(--safe-top));transform:translateX(-50%);padding:5px 9px;border-radius:20px;background:#fffdf0d9;color:#686d70;font-size:9px;font-weight:800;pointer-events:none}
     #connectionStatus[data-state="online"]{color:#32865a}#connectionStatus[data-state="offline"]{color:#b16e54}
-    #mobileActions{position:fixed;z-index:4;right:calc(12px + var(--safe-right));bottom:calc(84px + var(--safe-bottom));display:none;flex-direction:column;gap:8px;pointer-events:auto}
-    #mobileActions button{min-width:78px;min-height:48px;padding:7px 10px;border:1px solid #fff;border-radius:15px;background:#fffdf0ed;color:#30343b;font-size:12px;font-weight:900;box-shadow:0 5px 18px #30343b20;touch-action:none}
-    #mobileActions button:disabled{opacity:.48}#mobileActions #runToggle[aria-pressed="true"]{background:#8985ed;color:#fff}
     .mobile-only-hotbar{display:none}
     @media (max-width:650px){
       html,body{width:100%;height:100%;min-height:100%;overflow:hidden;touch-action:pan-x pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
@@ -53,13 +48,8 @@
       #friendsPanel.friends-panel::before,.tool-panel::before{content:"";position:absolute;left:50%;top:8px;width:40px;height:4px;border-radius:5px;background:#c9c6bd;transform:translateX(-50%)}
       #livePlayerRows.player-roster{max-height:calc(60dvh - 80px);overflow:auto}
       .hotbar{left:calc(8px + var(--safe-left));right:calc(8px + var(--safe-right));bottom:calc(8px + var(--safe-bottom));width:auto;max-width:none;transform:none;gap:5px;padding:5px;overflow-x:auto;justify-content:flex-start;scrollbar-width:none;white-space:nowrap;z-index:5}
-      .hotbar::-webkit-scrollbar{display:none}.hotbar button{flex:0 0 44px;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;font-size:0;display:grid;place-items:center}.hotbar button::first-letter{font-size:22px}
+      .hotbar::-webkit-scrollbar{display:none}.hotbar button[data-mobile-icon]{flex:0 0 48px;width:48px;height:48px;min-width:48px;min-height:48px;padding:0;font-size:0;display:grid;place-items:center}.hotbar button[data-mobile-icon]::before{content:attr(data-mobile-icon);font-size:24px;line-height:1}
       .hotbar .mobile-only-hotbar{display:grid}
-      .mobile-pad{display:block;position:fixed;left:calc(12px + var(--safe-left));bottom:calc(76px + var(--safe-bottom));width:132px;height:132px;z-index:5}
-      .mobile-pad button{width:44px;height:44px;min-width:44px;min-height:44px;border-radius:14px;font-size:17px;touch-action:none;user-select:none;-webkit-user-select:none}
-      .mobile-pad [data-step="up"]{left:44px;top:0}.mobile-pad [data-step="left"]{left:0;top:44px}.mobile-pad [data-step="down"]{left:44px;top:88px}.mobile-pad [data-step="right"]{left:88px;top:44px}
-      #mobileActions{display:flex;bottom:calc(80px + var(--safe-bottom))}
-      body.pwa-banner-visible .mobile-pad,body.pwa-banner-visible #mobileActions{opacity:0;pointer-events:none}
       .tool-panel,.tool-panel.open{position:fixed;left:0;right:0;top:auto;bottom:0;transform:none;width:100%;max-width:none;max-height:72dvh;padding:26px 16px calc(16px + var(--safe-bottom));border-radius:22px 22px 0 0;overflow:auto;z-index:22}
       #customizePanel.tool-panel,#inventoryPanel.tool-panel,#emotePanel.tool-panel{max-height:72dvh;overflow:auto}
       .tool-panel .tool-close{position:absolute;top:12px;right:12px;width:44px;height:44px;min-width:44px;min-height:44px;float:none;z-index:2;font-size:18px}
@@ -69,14 +59,14 @@
       .space-layout{min-height:100dvh;padding-top:calc(80px + var(--safe-top));padding-bottom:calc(96px + var(--safe-bottom))}.space-topbar{top:calc(8px + var(--safe-top))}.space-doors{bottom:calc(8px + var(--safe-bottom))}
       .space-avatar{max-height:18dvh;bottom:calc(58px + var(--safe-bottom))}
       #hud.keyboard-open #leftStack{top:auto;bottom:calc(var(--keyboard-height) + 8px + var(--safe-bottom));left:8px;right:8px;width:auto;max-height:min(44dvh,calc(100dvh - var(--keyboard-height) - 140px));overflow:auto;z-index:25}
-      #hud.keyboard-open .profile-card,#hud.keyboard-open .location-pill,#hud.keyboard-open .hotbar,#hud.keyboard-open .mobile-pad,#hud.keyboard-open #mobileActions,#hud.keyboard-open #friendsToggle{opacity:0;pointer-events:none}
+      #hud.keyboard-open .profile-card,#hud.keyboard-open .location-pill,#hud.keyboard-open .hotbar,#hud.keyboard-open #friendsToggle{opacity:0;pointer-events:none}
       #hud.keyboard-open #chatPanel{max-height:42dvh}
     }
     @media (orientation:landscape) and (pointer:coarse) and (max-height:650px){#orientationOverlay{display:grid}}
   `;
 
   // The old generated stylesheet had a second mobile panel layout. Keep its
-  // desktop rules, and let this single portrait block own the touch layout.
+  // desktop rules, and let this compact-screen block own the touch layout.
   for (const sheet of document.head.querySelectorAll('style')) {
     try {
       for (let i = sheet.sheet.cssRules.length - 1; i >= 0; i--) {
@@ -104,57 +94,11 @@
   document.body.append(status);
   const setConnection = (state, label) => { status.dataset.state = state; status.textContent = label; };
 
-  const actions = document.createElement('div');
-  actions.id = 'mobileActions';
-  actions.innerHTML = '<button type="button" id="runToggle" aria-pressed="false">걷기</button><button type="button" id="interactTouch" disabled>입장</button>';
-  hud.append(actions);
-  const runButton = actions.querySelector('#runToggle');
-  runButton.addEventListener('click', () => {
-    runMode = !runMode;
-    runButton.setAttribute('aria-pressed', String(runMode));
-    runButton.textContent = runMode ? '달리기' : '걷기';
-  });
-  actions.querySelector('#interactTouch').addEventListener('click', event => { event.stopPropagation(); interact(); });
-
-  function syncInteractionButton() {
-    const button = actions.querySelector('#interactTouch');
-    const hint = document.querySelector('#interactionHint');
-    const enabled = spaceOpen || !!pending || hint.classList.contains('show');
-    button.disabled = !enabled;
-    button.textContent = spaceOpen ? '광장으로' : (pending?.type === 'fountain' || hint.textContent.includes('촬영') ? '촬영' : '입장');
-  }
-  const originalHint = updateInteractionHint;
-  updateInteractionHint = function() { originalHint(); syncInteractionButton(); };
-  syncInteractionButton();
-
-  const keyForStep = {up:'ArrowUp',down:'ArrowDown',left:'ArrowLeft',right:'ArrowRight'};
-  document.querySelectorAll('.mobile-pad [data-step]').forEach(button => {
-    const release = event => {
-      const key = keyForStep[button.dataset.step];
-      if (key) keys.delete(key);
-      player.runRequested = false;
-      if (event) event.preventDefault();
-    };
-    button.addEventListener('pointerdown', event => {
-      if (!portraitMobile()) return;
-      event.preventDefault(); event.stopPropagation();
-      keys.add(keyForStep[button.dataset.step]);
-      player.runRequested = runMode;
-      cancelPlayerAction();
-      try { button.setPointerCapture(event.pointerId); } catch (_) {}
-    });
-    button.addEventListener('pointerup', release);
-    button.addEventListener('pointercancel', release);
-    button.addEventListener('lostpointercapture', release);
-    button.addEventListener('contextmenu', event => event.preventDefault());
-  });
-
   const originalFrame = frame;
   frame = function mobileAwareFrame(ts) {
     frameHandle = 0;
     if (document.hidden) { frameLoopActive = false; return; }
     frameLoopActive = true;
-    if (runMode && keys.size) player.runRequested = true;
     const start = performance.now();
     originalFrame(ts);
     const elapsed = performance.now() - start;
@@ -183,7 +127,6 @@
       FX.cam.z = Math.min(FX.cam.z || 2.35, 2.6);
       if (!spaceOpen) leftStack.append(currentPlayersPanel,document.querySelector('#chatPanel'));
     } else if (!matchMedia('(pointer: coarse)').matches) mobileZoomSet = false;
-    syncInteractionButton();
   };
   const originalBegin = begin;
   begin = function(...args) {
@@ -210,33 +153,7 @@
     }
     return best;
   };
-  const originalFxCamUpdate = fxCamUpdate;
-  fxCamUpdate = function(dt) {
-    if (spaceOpen && portraitMobile()) {
-      const rect = roomRect(currentSpace), zoom = 1.1;
-      const playerX = rect.x + rect.width * player.px;
-      const playerY = rect.y + rect.height * player.py;
-      const halfW = innerWidth / (2 * zoom), halfH = innerHeight / (2 * zoom);
-      const clamp = (value,min,max,center) => min <= max ? Math.max(min,Math.min(max,value)) : center;
-      FX.cam.x = clamp(playerX,rect.x+halfW,rect.x+rect.width-halfW,rect.x+rect.width/2);
-      FX.cam.y = clamp(playerY-innerHeight*.10/zoom,rect.y+halfH,rect.y+rect.height-halfH,rect.y+rect.height/2);
-      FX.cam.z = zoom; FX.cam.init = true;
-      return;
-    }
-    originalFxCamUpdate(dt);
-  };
-  const originalMoveAtPointer = moveAtPointer;
-  moveAtPointer = function(point,event) {
-    if (spaceOpen && portraitMobile() && FX.cam.init) {
-      point = {x:(point.x-innerWidth/2)/FX.cam.z+FX.cam.x,y:(point.y-innerHeight/2)/FX.cam.z+FX.cam.y};
-    }
-    return originalMoveAtPointer(point,event);
-  };
-
-  // Preserve desktop wheel zoom; two-finger touch gestures never alter zoom.
-  if (canvas) canvas.addEventListener('touchmove', event => {
-    if (portraitMobile() && event.touches.length > 1) { event.preventDefault(); event.stopImmediatePropagation(); }
-  }, {capture:true,passive:false});
+  // Interior camera tracking and pinch zoom are handled by the shared game camera.
   const input = document.querySelector('#chatInput');
   const updateViewport = () => {
     const viewport = window.visualViewport;
